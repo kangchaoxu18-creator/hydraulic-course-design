@@ -1,0 +1,72 @@
+{
+  "student": {
+    "student_id": "2023b01091",
+    "name": "许康超",
+    "unit_flow_m3s": 3.0,
+    "steel": "Q235",
+    "analysis_point": "D",
+    "guide_vane_time_s": 2.3,
+    "anchor_point": "B"
+  },
+  "hydraulic": {
+    "units": 3,
+    "total_flow_m3s": 9.0,
+    "diameter_m": 1.65,
+    "area_m2": 2.1382,
+    "velocity_ms": 4.2091,
+    "positive_water_hammer_m": 39.1748,
+    "negative_water_hammer_m": -52.7865,
+    "equivalent_wave_speed_ms": 771.5898
+  },
+  "thickness_table": [
+    {
+      "segment": "闸门至A",
+      "static_head_m": 16.0,
+      "water_hammer_m": 1.7908,
+      "calculation_head_m": 17.7908,
+      "calculation_thickness_mm": 2,
+      "structural_thickness_mm": 6
+    },
+    {
+      "segment": "A至B",
+      "static_head_m": 61.96,
+      "water_hammer_m": 16.3415,
+      "calculation_head_m": 78.3015,
+      "calculation_thickness_mm": 7,
+      "structural_thickness_mm": 9
+    },
+    {
+      "segment": "B至C",
+      "static_head_m": 93.51,
+      "water_hammer_m": 28.6536,
+      "calculation_head_m": 122.1636,
+      "calculation_thickness_mm": 10,
+      "structural_thickness_mm": 12
+    },
+    {
+      "segment": "C至D",
+      "static_head_m": 119.22,
+      "water_hammer_m": 37.6078,
+      "calculation_head_m": 156.8278,
+      "calculation_thickness_mm": 13,
+      "structural_thickness_mm": 15
+    },
+    {
+      "segment": "D至厂房",
+      "static_head_m": 119.22,
+      "water_hammer_m": 39.1748,
+      "calculation_head_m": 158.3948,
+      "calculation_thickness_mm": 13,
+      "structural_thickness_mm": 15
+    }
+  ],
+  "anchor_check": {
+    "sum_x_kn": 852.1136,
+    "sum_y_kn": 1022.3798,
+    "required_weight_kn": 803.5779,
+    "actual_weight_kn": 850.0,
+    "sliding_safety_factor": 1.5381,
+    "sigma_max_kpa": 136.3092,
+    "sigma_min_kpa": 50.9287
+  }
+}

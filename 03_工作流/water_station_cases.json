@@ -1,0 +1,31 @@
+{
+  "defaults": {
+    "course_name": "《 水电站 》课程设计",
+    "project_title": "无压引水式水电站压力管道设计",
+    "college": "水利工程学院",
+    "major": "水利水电工程",
+    "class_name": "水工23-3",
+    "template_docx": "万政希.docx"
+  },
+  "cases": [
+    {
+      "student_id": "2023b01091",
+      "name": "许康超",
+      "unit_flow": 3.0,
+      "steel": "Q235",
+      "analysis_point": "D",
+      "guide_vane_time": 2.3,
+      "anchor_point": "B"
+    },
+    {
+      "student_id": "2023b01082",
+      "name": "万政希",
+      "unit_flow": 4.0,
+      "steel": "Q235",
+      "analysis_point": "C",
+      "guide_vane_time": 2.0,
+      "anchor_point": "B"
+    }
+  ]
+}
+
