@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-skill:hydropower-course-design:parameter-card.schema.json",
+  "title": "Pressure Penstock Course Design Parameter Card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "student", "hydraulic", "site", "pipeline", "materials", "assumptions"],
+  "properties": {
+    "_note": {"type": "string"},
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "revised_at"],
+      "properties": {
+        "_note": {"type": "string"},
+        "version": {"type": "string"},
+        "revised_at": {"type": "string"}
+      }
+    },
+    "student": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "student_id", "group_serial"],
+      "properties": {
+        "_note": {"type": "string"},
+        "name": {"type": "string"},
+        "student_id": {"type": "string"},
+        "group_serial": {"type": "string"}
+      }
+    },
+    "hydraulic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit_flow_m3s",
+        "total_flow_m3s",
+        "economic_diameter_m",
+        "gross_head_m",
+        "rated_head_m",
+        "design_head_basis",
+        "design_head_basis_note",
+        "head_loss_m",
+        "water_flow_inertia_time_s",
+        "guide_vane_closing_time_s",
+        "water_hammer_wave_speed_ms",
+        "wave_speed_source",
+        "wave_speed_note"
+      ],
+      "properties": {
+        "_note": {"type": "string"},
+        "unit_flow_m3s": {"type": "number", "exclusiveMinimum": 0},
+        "total_flow_m3s": {"type": "number", "exclusiveMinimum": 0},
+        "economic_diameter_m": {"type": "number", "exclusiveMinimum": 0},
+        "gross_head_m": {"type": "number", "exclusiveMinimum": 0},
+        "rated_head_m": {"type": "number", "exclusiveMinimum": 0},
+        "design_head_basis": {"type": "string", "enum": ["gross", "rated", "other"]},
+        "design_head_basis_note": {"type": "string"},
+        "head_loss_m": {"type": "number", "minimum": 0},
+        "water_flow_inertia_time_s": {"type": "number", "exclusiveMinimum": 0},
+        "guide_vane_closing_time_s": {"type": "number", "exclusiveMinimum": 0},
+        "water_hammer_wave_speed_ms": {"type": "number", "exclusiveMinimum": 0},
+        "wave_speed_source": {"type": "string", "enum": ["adopted", "calculated"]},
+        "wave_speed_note": {"type": "string"}
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upstream_water_level_m",
+        "tailwater_level_m",
+        "powerhouse_floor_elevation_m",
+        "anchor_pier_foundation_elevation_m",
+        "foundation_allowable_bearing_mpa",
+        "foundation_friction_coefficient"
+      ],
+      "properties": {
+        "_note": {"type": "string"},
+        "upstream_water_level_m": {"type": "number"},
+        "tailwater_level_m": {"type": "number"},
+        "powerhouse_floor_elevation_m": {"type": "number"},
+        "anchor_pier_foundation_elevation_m": {"type": "number"},
+        "foundation_allowable_bearing_mpa": {"type": "number", "exclusiveMinimum": 0},
+        "foundation_friction_coefficient": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adopted_diameter_m",
+        "stress_analysis_section",
+        "stress_analysis_section_note",
+        "anchor_pier_no",
+        "supports",
+        "segments",
+        "nodes",
+        "sections"
+      ],
+      "properties": {
+        "_note": {"type": "string"},
+        "adopted_diameter_m": {"type": "number", "exclusiveMinimum": 0},
+        "stress_analysis_section": {"type": "string"},
+        "stress_analysis_section_note": {"type": "string"},
+        "anchor_pier_no": {"type": "string"},
+        "supports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "anchor_pier_spacing_m",
+            "saddle_support_spacing_m",
+            "expansion_joint_positions"
+          ],
+          "properties": {
+            "_note": {"type": "string"},
+            "anchor_pier_spacing_m": {"type": "number", "exclusiveMinimum": 0},
+            "saddle_support_spacing_m": {"type": "number", "exclusiveMinimum": 0},
+            "expansion_joint_positions": {
+              "type": "array",
+              "items": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "length_m", "angle_deg"],
+            "properties": {
+              "_note": {"type": "string"},
+              "name": {"type": "string"},
+              "length_m": {"type": "number", "exclusiveMinimum": 0},
+              "angle_deg": {"type": "number", "minimum": -90, "maximum": 90}
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "chainage_m", "elevation_m", "static_head_m"],
+            "properties": {
+              "_note": {"type": "string"},
+              "name": {"type": "string"},
+              "chainage_m": {"type": "number", "minimum": 0},
+              "elevation_m": {"type": "number"},
+              "static_head_m": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "thickness_calc_mm", "thickness_adopted_mm", "adopted_outer_diameter_m"],
+            "properties": {
+              "_note": {"type": "string"},
+              "name": {"type": "string"},
+              "thickness_calc_mm": {"type": "number", "exclusiveMinimum": 0},
+              "thickness_adopted_mm": {"type": "number", "exclusiveMinimum": 0},
+              "adopted_outer_diameter_m": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steel_grade",
+        "yield_strength_mpa",
+        "allowable_stress_mpa",
+        "weld_efficiency",
+        "corrosion_allowance_mm",
+        "steel_unit_weight_kn_m3",
+        "water_unit_weight_kn_m3",
+        "concrete_unit_weight_kn_m3",
+        "elastic_modulus_mpa",
+        "linear_expansion_per_c",
+        "temperature_rise_c",
+        "temperature_drop_c"
+      ],
+      "properties": {
+        "_note": {"type": "string"},
+        "steel_grade": {"type": "string"},
+        "yield_strength_mpa": {"type": "number", "exclusiveMinimum": 0},
+        "allowable_stress_mpa": {"type": "number", "exclusiveMinimum": 0},
+        "weld_efficiency": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "corrosion_allowance_mm": {"type": "number", "minimum": 0},
+        "steel_unit_weight_kn_m3": {"type": "number", "exclusiveMinimum": 0},
+        "water_unit_weight_kn_m3": {"type": "number", "exclusiveMinimum": 0},
+        "concrete_unit_weight_kn_m3": {"type": "number", "exclusiveMinimum": 0},
+        "elastic_modulus_mpa": {"type": "number", "exclusiveMinimum": 0},
+        "linear_expansion_per_c": {"type": "number", "exclusiveMinimum": 0},
+        "temperature_rise_c": {"type": "number", "minimum": 0},
+        "temperature_drop_c": {"type": "number", "minimum": 0}
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "value", "unit", "source", "confirmed"],
+        "properties": {
+          "_note": {"type": "string"},
+          "name": {"type": "string"},
+          "value": {},
+          "unit": {"type": "string"},
+          "source": {"type": "string"},
+          "confirmed": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

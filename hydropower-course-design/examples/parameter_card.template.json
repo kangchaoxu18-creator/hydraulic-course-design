@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "revised_at": ""
+  },
+  "student": {
+    "name": "",
+    "student_id": "",
+    "group_serial": ""
+  },
+  "hydraulic": {
+    "unit_flow_m3s": null,
+    "total_flow_m3s": null,
+    "economic_diameter_m": null,
+    "gross_head_m": null,
+    "rated_head_m": null,
+    "design_head_basis": "",
+    "design_head_basis_note": "",
+    "head_loss_m": null,
+    "water_flow_inertia_time_s": null,
+    "guide_vane_closing_time_s": null,
+    "water_hammer_wave_speed_ms": 1000,
+    "wave_speed_source": "adopted",
+    "wave_speed_note": "默认采用 1000 m/s；如任务书要求计算实际波速则覆盖。"
+  },
+  "site": {
+    "upstream_water_level_m": null,
+    "tailwater_level_m": null,
+    "powerhouse_floor_elevation_m": null,
+    "anchor_pier_foundation_elevation_m": null,
+    "foundation_allowable_bearing_mpa": null,
+    "foundation_friction_coefficient": null
+  },
+  "pipeline": {
+    "adopted_diameter_m": null,
+    "stress_analysis_section": "",
+    "stress_analysis_section_note": "",
+    "anchor_pier_no": "",
+    "supports": {
+      "anchor_pier_spacing_m": null,
+      "saddle_support_spacing_m": null,
+      "expansion_joint_positions": []
+    },
+    "segments": [
+      {"name": "OA", "length_m": null, "angle_deg": 0},
+      {"name": "AB", "length_m": null, "angle_deg": null},
+      {"name": "BC", "length_m": null, "angle_deg": null},
+      {"name": "CD", "length_m": null, "angle_deg": null},
+      {"name": "DE", "length_m": null, "angle_deg": 0}
+    ],
+    "nodes": [
+      {"name": "O", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "A", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "B", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "C", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "D", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "E", "chainage_m": null, "elevation_m": null, "static_head_m": null}
+    ],
+    "sections": [
+      {"name": "B", "thickness_calc_mm": null, "thickness_adopted_mm": null, "adopted_outer_diameter_m": null},
+      {"name": "C", "thickness_calc_mm": null, "thickness_adopted_mm": null, "adopted_outer_diameter_m": null},
+      {"name": "D/E", "thickness_calc_mm": null, "thickness_adopted_mm": null, "adopted_outer_diameter_m": null}
+    ]
+  },
+  "materials": {
+    "steel_grade": "",
+    "yield_strength_mpa": null,
+    "allowable_stress_mpa": null,
+    "weld_efficiency": null,
+    "corrosion_allowance_mm": null,
+    "steel_unit_weight_kn_m3": 78.5,
+    "water_unit_weight_kn_m3": 9.8,
+    "concrete_unit_weight_kn_m3": 25,
+    "elastic_modulus_mpa": 206000,
+    "linear_expansion_per_c": 0.000012,
+    "temperature_rise_c": 25,
+    "temperature_drop_c": 15
+  },
+  "assumptions": [
+    {
+      "name": "",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "confirmed": false
+    }
+  ]
+}

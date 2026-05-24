@@ -1,0 +1,58 @@
+{
+  "_note": "计算结果模板。每完成一章后，把对应 checkpoint 的 status 改为 draft 或 confirmed，并填入 tables/notes。",
+  "meta": {
+    "version": "0.1.0",
+    "computed_at": ""
+  },
+  "parameter_card": {
+    "version": "",
+    "revised_at": ""
+  },
+  "checkpoints": {
+    "basic_data": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    },
+    "geometry": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    },
+    "diameter": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    },
+    "water_hammer": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    },
+    "thickness": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    },
+    "stress": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    },
+    "external_pressure": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    },
+    "anchor_loads": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    },
+    "stability": {
+      "status": "not_started",
+      "tables": [],
+      "notes": []
+    }
+  }
+}

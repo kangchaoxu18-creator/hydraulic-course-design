@@ -1,0 +1,89 @@
+{
+  "_note": "胡涛旧稿迁移参考片段，非新流程产物，不能直接作为新学生参数卡提交。",
+  "meta": {
+    "version": "legacy-hutao-fragment",
+    "revised_at": ""
+  },
+  "student": {
+    "name": "胡涛",
+    "student_id": "",
+    "group_serial": ""
+  },
+  "hydraulic": {
+    "unit_flow_m3s": null,
+    "total_flow_m3s": null,
+    "economic_diameter_m": null,
+    "gross_head_m": null,
+    "rated_head_m": null,
+    "design_head_basis": "",
+    "design_head_basis_note": "",
+    "head_loss_m": null,
+    "water_flow_inertia_time_s": null,
+    "guide_vane_closing_time_s": null,
+    "water_hammer_wave_speed_ms": 1000,
+    "wave_speed_source": "adopted",
+    "wave_speed_note": "旧稿口径：水锤波速按 1000 m/s 采用；新流程需按任务书确认。"
+  },
+  "site": {
+    "upstream_water_level_m": null,
+    "tailwater_level_m": null,
+    "powerhouse_floor_elevation_m": null,
+    "anchor_pier_foundation_elevation_m": null,
+    "foundation_allowable_bearing_mpa": null,
+    "foundation_friction_coefficient": null
+  },
+  "pipeline": {
+    "adopted_diameter_m": null,
+    "stress_analysis_section": "旧稿示例：D/E 段控制断面",
+    "stress_analysis_section_note": "旧稿 D/E 段壁厚控制水头约 135.02 m，为正常运行最大总水头。",
+    "anchor_pier_no": "2",
+    "supports": {
+      "anchor_pier_spacing_m": null,
+      "saddle_support_spacing_m": null,
+      "expansion_joint_positions": []
+    },
+    "segments": [
+      {"name": "OA", "length_m": null, "angle_deg": 0},
+      {"name": "AB", "length_m": null, "angle_deg": null},
+      {"name": "BC", "length_m": null, "angle_deg": null},
+      {"name": "CD", "length_m": null, "angle_deg": null},
+      {"name": "DE", "length_m": null, "angle_deg": 0}
+    ],
+    "nodes": [
+      {"name": "O", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "A", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "B", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "C", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "D", "chainage_m": null, "elevation_m": null, "static_head_m": null},
+      {"name": "E", "chainage_m": null, "elevation_m": null, "static_head_m": null}
+    ],
+    "sections": [
+      {"name": "B", "thickness_calc_mm": 2.49, "thickness_adopted_mm": 6, "adopted_outer_diameter_m": null},
+      {"name": "C", "thickness_calc_mm": 4.20, "thickness_adopted_mm": 6, "adopted_outer_diameter_m": null},
+      {"name": "D/E", "thickness_calc_mm": 5.53, "thickness_adopted_mm": 8, "adopted_outer_diameter_m": null}
+    ]
+  },
+  "materials": {
+    "steel_grade": "",
+    "yield_strength_mpa": null,
+    "allowable_stress_mpa": null,
+    "weld_efficiency": null,
+    "corrosion_allowance_mm": null,
+    "steel_unit_weight_kn_m3": 78.5,
+    "water_unit_weight_kn_m3": 9.8,
+    "concrete_unit_weight_kn_m3": 25,
+    "elastic_modulus_mpa": 206000,
+    "linear_expansion_per_c": 0.000012,
+    "temperature_rise_c": 25,
+    "temperature_drop_c": 15
+  },
+  "assumptions": [
+    {
+      "name": "legacy_fragment",
+      "value": "Only records known legacy values for migration checks.",
+      "unit": "",
+      "source": "旧稿迁移说明",
+      "confirmed": false
+    }
+  ]
+}

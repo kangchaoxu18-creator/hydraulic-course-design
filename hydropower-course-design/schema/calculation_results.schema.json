@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-skill:hydropower-course-design:calculation-results.schema.json",
+  "title": "Pressure Penstock Course Design Calculation Results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "parameter_card", "checkpoints"],
+  "properties": {
+    "_note": {"type": "string"},
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "computed_at"],
+      "properties": {
+        "_note": {"type": "string"},
+        "version": {"type": "string"},
+        "computed_at": {"type": "string"}
+      }
+    },
+    "parameter_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "revised_at"],
+      "properties": {
+        "_note": {"type": "string"},
+        "version": {"type": "string"},
+        "revised_at": {"type": "string"}
+      }
+    },
+    "checkpoints": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/checkpoint"},
+      "required": [
+        "basic_data",
+        "geometry",
+        "diameter",
+        "water_hammer",
+        "thickness",
+        "stress",
+        "external_pressure",
+        "anchor_loads",
+        "stability"
+      ],
+      "properties": {
+        "_note": {"type": "string"},
+        "basic_data": {"$ref": "#/$defs/checkpoint"},
+        "geometry": {"$ref": "#/$defs/checkpoint"},
+        "diameter": {"$ref": "#/$defs/checkpoint"},
+        "water_hammer": {"$ref": "#/$defs/checkpoint"},
+        "thickness": {"$ref": "#/$defs/checkpoint"},
+        "stress": {"$ref": "#/$defs/checkpoint"},
+        "external_pressure": {"$ref": "#/$defs/checkpoint"},
+        "anchor_loads": {"$ref": "#/$defs/checkpoint"},
+        "stability": {"$ref": "#/$defs/checkpoint"}
+      }
+    }
+  },
+  "$defs": {
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "tables", "notes"],
+      "properties": {
+        "_note": {"type": "string"},
+        "status": {"type": "string", "enum": ["not_started", "draft", "confirmed"]},
+        "tables": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/table"}
+        },
+        "notes": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "columns", "rows"],
+      "properties": {
+        "_note": {"type": "string"},
+        "name": {"type": "string"},
+        "columns": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  }
+}
