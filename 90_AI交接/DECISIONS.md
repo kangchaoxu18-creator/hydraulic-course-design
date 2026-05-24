@@ -22,3 +22,9 @@
 - 新增任务记录到 `TODO.md`。
 - 任何一方直接手改 Word 或脚本，都要在 `RUN_LOG.md` 说明改了什么、为什么改。
 
+## 2026-05-24 主线调整
+
+- 项目主线改为以 `hydropower-course-design/` 为根基。
+- 先稳定参数卡、schema、校验器、QA 清单和计算结果 JSON，再追求批量 Word/PPT/CAD 产出。
+- `03_工作流/` 保留为 legacy generator，用于短期对照和迁移，不再作为长期架构源头。
+- 任何新产物都应尽量从参数卡或计算结果 JSON 生成，不直接从旧 Word 继承计算值。

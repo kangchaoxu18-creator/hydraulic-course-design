@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "version": "0.1.0-legacy-bridge",
+    "revised_at": "2026-05-24T22:41:44+08:00"
+  },
+  "student": {
+    "name": "万政希",
+    "student_id": "2023b01082",
+    "group_serial": "2"
+  },
+  "hydraulic": {
+    "unit_flow_m3s": 4.0,
+    "total_flow_m3s": 12.0,
+    "economic_diameter_m": 1.9073,
+    "gross_head_m": 102.0,
+    "rated_head_m": 102.0,
+    "design_head_basis": "gross",
+    "design_head_basis_note": "任务书给定设计水头 102.0 m；本桥接卡暂按毛水头和额定水头相同处理，后续以指导书核对。",
+    "head_loss_m": 1.2109,
+    "water_flow_inertia_time_s": 0.7402,
+    "guide_vane_closing_time_s": 2.0,
+    "water_hammer_wave_speed_ms": 1000.0,
+    "wave_speed_source": "adopted",
+    "wave_speed_note": "指导书简化水击计算阶段采用 1000 m/s；后续复算波速应写入计算结果 JSON。"
+  },
+  "site": {
+    "upstream_water_level_m": 396.0,
+    "tailwater_level_m": 294.0,
+    "powerhouse_floor_elevation_m": 294.0,
+    "anchor_pier_foundation_elevation_m": 294.0,
+    "foundation_allowable_bearing_mpa": 0.2,
+    "foundation_friction_coefficient": 0.7
+  },
+  "pipeline": {
+    "adopted_diameter_m": 1.9,
+    "stress_analysis_section": "C点上游侧",
+    "stress_analysis_section_note": "由旧分组字段 analysis_point 迁移，需结合任务书确认具体控制管段。",
+    "anchor_pier_no": "B",
+    "supports": {
+      "anchor_pier_spacing_m": 65.0,
+      "saddle_support_spacing_m": 7.6,
+      "expansion_joint_positions": [
+        10.0,
+        75.0,
+        130.0
+      ]
+    },
+    "segments": [
+      {
+        "name": "OA",
+        "length_m": 8.0,
+        "angle_deg": 0.0
+      },
+      {
+        "name": "AB",
+        "length_m": 65.0,
+        "angle_deg": 45.0
+      },
+      {
+        "name": "BC",
+        "length_m": 55.0,
+        "angle_deg": 35.0
+      },
+      {
+        "name": "CD",
+        "length_m": 40.0,
+        "angle_deg": 40.0
+      },
+      {
+        "name": "DE",
+        "length_m": 7.0,
+        "angle_deg": 0.0
+      }
+    ],
+    "nodes": [
+      {
+        "name": "O",
+        "chainage_m": 0.0,
+        "elevation_m": 396.0,
+        "static_head_m": 0.0
+      },
+      {
+        "name": "A",
+        "chainage_m": 8.0,
+        "elevation_m": 380.0,
+        "static_head_m": 16.0
+      },
+      {
+        "name": "B",
+        "chainage_m": 73.0,
+        "elevation_m": 334.04,
+        "static_head_m": 61.96
+      },
+      {
+        "name": "C",
+        "chainage_m": 128.0,
+        "elevation_m": 302.49,
+        "static_head_m": 93.51
+      },
+      {
+        "name": "D",
+        "chainage_m": 168.0,
+        "elevation_m": 276.78,
+        "static_head_m": 119.22
+      },
+      {
+        "name": "E",
+        "chainage_m": 175.0,
+        "elevation_m": 276.78,
+        "static_head_m": 119.22
+      }
+    ],
+    "sections": [
+      {
+        "name": "闸门至A",
+        "thickness_calc_mm": 2.0,
+        "thickness_adopted_mm": 6.0,
+        "adopted_outer_diameter_m": 1.912
+      },
+      {
+        "name": "A至B",
+        "thickness_calc_mm": 8.0,
+        "thickness_adopted_mm": 10.0,
+        "adopted_outer_diameter_m": 1.92
+      },
+      {
+        "name": "B至C",
+        "thickness_calc_mm": 12.0,
+        "thickness_adopted_mm": 14.0,
+        "adopted_outer_diameter_m": 1.928
+      },
+      {
+        "name": "C至D",
+        "thickness_calc_mm": 16.0,
+        "thickness_adopted_mm": 18.0,
+        "adopted_outer_diameter_m": 1.936
+      },
+      {
+        "name": "D至厂房",
+        "thickness_calc_mm": 16.0,
+        "thickness_adopted_mm": 18.0,
+        "adopted_outer_diameter_m": 1.936
+      }
+    ]
+  },
+  "materials": {
+    "steel_grade": "Q235",
+    "yield_strength_mpa": 235.0,
+    "allowable_stress_mpa": 109.86,
+    "weld_efficiency": 0.9,
+    "corrosion_allowance_mm": 2.0,
+    "steel_unit_weight_kn_m3": 78.5,
+    "water_unit_weight_kn_m3": 9.81,
+    "concrete_unit_weight_kn_m3": 25.0,
+    "elastic_modulus_mpa": 206000.0,
+    "linear_expansion_per_c": 1.2e-05,
+    "temperature_rise_c": 25.0,
+    "temperature_drop_c": 15.0
+  },
+  "assumptions": [
+    {
+      "name": "legacy_bridge_card",
+      "value": "从 03_工作流/water_station_cases.json 自动迁移生成，部分工程参数需继续核对。",
+      "unit": "",
+      "source": "旧工作流 + 当前指导书摘要",
+      "confirmed": false
+    },
+    {
+      "name": "foundation_allowable_bearing_mpa",
+      "value": 0.2,
+      "unit": "MPa",
+      "source": "桥接脚本临时取值，需由任务书、地基资料或老师要求确认",
+      "confirmed": false
+    }
+  ]
+}
