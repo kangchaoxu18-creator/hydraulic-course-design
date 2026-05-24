@@ -48,4 +48,5 @@
 - 许康超案例已跑通。
 - 已生成模板版 Word，保留原模板媒体对象和 OLE 公式对象。
 - 已加强自检，能检查姓名、学号、单机流量、结构分析点、镇墩设计点、成绩表表头污染、模板学生残留和典型旧参数残留。
-
+- 后续长期主线已调整为 `hydropower-course-design/`：先稳定参数卡、schema、校验器、计算结果 JSON，再扩展 Word/PPT/CAD。
+- AI 协作规则见 `90_AI交接/AI_COLLABORATION_PROTOCOL.md`。

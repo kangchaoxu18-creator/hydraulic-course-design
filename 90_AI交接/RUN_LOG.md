@@ -77,3 +77,18 @@
 
 - 未来稳定可靠产出的核心顺序是：参数卡 -> 校验 -> 计算结果 JSON -> Word/PPT/CAD。
 - 旧 Word 和旧脚本只能作为样式、对照和迁移参考，不能作为长期 source of truth。
+
+## 2026-05-24 Codex 建立 AI 协作协议
+
+### 做了什么
+
+- 确认本地 `main` 与远程 `origin/main` 同步，当前远程提交为 `d4ac0ae align workflow around hydropower skill`。
+- 新增 `90_AI交接/AI_COLLABORATION_PROTOCOL.md`，作为 Codex、Claude 和其他 AI 的共同协作规则。
+- 更新 `PROJECT_STATE.md` 和 `DECISIONS.md`，明确所有 AI 后续必须遵守该协议。
+
+### 关键规则
+
+- 每轮开始前先 `git pull --ff-only` 和 `git status --short`。
+- 每轮结束前更新交接日志，必要时更新问题、TODO 和决策。
+- 长期主线以 `hydropower-course-design/` 为根基。
+- 不允许绕过参数卡和验证器直接做最终交付产物。
