@@ -2,6 +2,7 @@
 
 ## 高优先级
 
+- 对 `00_原始资料/教材/水电站  第4版.pdf` 做目录页/压力管道相关章节 OCR，提取可引用的公式依据。
 - 安装或固定 `jsonschema` 依赖，确保 `hydropower-course-design/tests/validator_unit_tests.py` 能通过。
 - 用 `hydropower-course-design/scripts/create_parameter_cards_from_legacy_cases.py` 把旧案例迁移成参数卡，并逐项人工核对未确认假设。
 - 收集同事昨晚在 Claude 和 Codex 中跑出的命令、结果、修改文件和失败案例。
