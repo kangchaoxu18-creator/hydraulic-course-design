@@ -106,3 +106,61 @@
 
 - 若要系统读取公式和章节，需要做 OCR 或人工指定页码截图。
 - 短期可以先把该教材作为权威资料归档，计算流程仍以指导书和当前样例为主。
+
+## 2026-05-26 Codex 建立教材公式索引
+
+### 做了什么
+
+- 按协作协议先执行 `git pull --ff-only` 和 `git status --short`，确认远端已同步。
+- 阅读 `AI_COLLABORATION_PROTOCOL.md`、`PROJECT_STATE.md`、`TODO.md`、`RUN_LOG.md`、`DECISIONS.md`、`ISSUES.md`。
+- 阅读 `hydropower-course-design/SKILL.md`、`references/architecture.md`、`references/calculation-flow.md`、`references/parameter-card.md`。
+- 对本地扫描版教材继续做 OCR 定位：
+  - 压力管道相关页：PDF 145-180。
+  - 水锤相关页：PDF 190-235。
+- 建立 `hydropower-course-design/references/textbook-formula-index.md`，只记录教材页码、公式族、对应工作流章节和人工复核清单，不保存教材全文。
+- 更新 `calculation-flow.md`，在经济管径、水击、壁厚、管身应力、外压稳定、镇墩荷载章节补入教材索引位置。
+- 更新 `architecture.md` 和 `SKILL.md`，明确教材 OCR 只作为页码定位工具，正式公式进入脚本前必须用本地 PDF 页面或截图复核。
+- 更新 `.gitignore`，忽略 `06_问题反馈/textbook_ocr/` 和 OCR 探测 PNG，避免提交教材 OCR 全文、页面图片或版权敏感内容。
+- 更新 `TODO.md`，把“做 OCR”推进为“按公式索引逐项人工复核并开始计算模块”。
+- 新增 OCR 辅助脚本 `hydropower-course-design/scripts/ocr_textbook_pages.py`，用于本地按页 OCR 扫描版教材。
+
+### 关键发现
+
+- 教材正文页码大致满足：PDF 页码 = 教材印刷页码 + 13。
+- 已抽查对应关系：
+  - PDF 152 对应印刷页 139，压力管道水力计算和经济管径。
+  - PDF 164 对应印刷页 151，管壁应力。
+  - PDF 196 对应印刷页 183，水锤波速和直接/间接水锤。
+- 压力管道计算关键来源已定位：
+  - PDF 153-154：钢材与容许应力、最小结构厚度。
+  - PDF 157-159：镇墩设计、管道轴向力表、稳定原则。
+  - PDF 163-168：明钢管荷载、三个计算断面、管壁和支承环附近应力。
+  - PDF 170-171：第四强度理论、外压稳定、加劲环。
+- 水锤计算关键来源已定位：
+  - PDF 192-196：水锤现象、基本方程、波速。
+  - PDF 196-198：直接/间接水锤、连锁方程、表 9-1。
+  - PDF 200-205：直线关闭、第一相/极限水锤、沿线水锤分布。
+- OCR 对公式符号识别噪声较大，不能直接作为公式编码依据；必须以 PDF 页面复核。
+
+### 运行结果
+
+- `hydropower-course-design/tests/skill_architecture_check.py`：通过。
+- `hydropower-course-design/tests/skill_self_check.py`：通过。
+- `hydropower-course-design/tests/validator_unit_tests.py`：通过。
+
+### 新增或修改文件
+
+- 新增：`hydropower-course-design/references/textbook-formula-index.md`
+- 新增：`hydropower-course-design/scripts/ocr_textbook_pages.py`
+- 修改：`.gitignore`
+- 修改：`hydropower-course-design/SKILL.md`
+- 修改：`hydropower-course-design/references/architecture.md`
+- 修改：`hydropower-course-design/references/calculation-flow.md`
+- 修改：`90_AI交接/TODO.md`
+- 修改：`90_AI交接/RUN_LOG.md`
+
+### 下一步
+
+- 先按 `textbook-formula-index.md` 的待复核清单，用本地 PDF 页面逐项确认公式符号。
+- 优先实现 `compute_geometry.py` 和基础水力计算模块，输出符合 `schema/calculation_results.schema.json` 的结果。
+- 以许康超参数卡作为第一个回归样例，但不能继承旧 Word 的中间值。

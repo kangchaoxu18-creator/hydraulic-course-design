@@ -54,6 +54,7 @@ Read these references as needed:
 - `references/architecture.md` for the information flow, module boundaries, and evolution rules.
 - `references/parameter-card.md` for required input fields and validation rules.
 - `references/calculation-flow.md` for the calculation order, control conditions, and checkpoint tables.
+- `references/textbook-formula-index.md` for textbook page locations and formula-family source tracing.
 - `references/word-quality.md` for section-level Word writing standards.
 - `references/qa-checklist.md` for delivery checks.
 - `references/word-residue-keywords.md` for configurable old-template residue searches.

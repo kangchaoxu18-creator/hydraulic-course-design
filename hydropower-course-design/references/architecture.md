@@ -25,6 +25,7 @@
 | `examples/parameter_card.template.json` | 空白参数卡骨架 | 作为可直接提交的有效参数卡 |
 | `references/parameter-card.md` | 字段语义、来源、校验口径 | 章节计算顺序 |
 | `references/calculation-flow.md` | 章节顺序、控制工况、checkpoint 表 | 旧稿迁移示例 |
+| `references/textbook-formula-index.md` | 教材页码、公式族索引、人工复核清单 | 保存教材全文或替代规范/指导书 |
 | `references/word-quality.md` | Word 每节写法和表格一致性 | 参数卡字段全集 |
 | `references/legacy-notes.md` | 旧稿迁移和旧值隔离 | 新流程的通用计算规则 |
 | `references/self-audit-checklist.md` | 修改 skill 时的逐项自检方法 | 具体课程计算 |
@@ -43,6 +44,7 @@
 - 全局只记录采用内径；外径必须随壁厚分段记录，因为不同分段采用厚度可能不同。
 - 旧稿示例值只能出现在 `legacy-notes.md`、`word-residue-keywords.md` 或带有 legacy 标记的 example 中。
 - 暂未实现完整计算引擎时，checkpoint 结果也应按 `schema/calculation_results.schema.json` 输出，避免 Word 引用字段漂移。
+- 教材 OCR 只作为页码定位工具，计算公式进入脚本前必须由本地 PDF 页面或截图复核；不得把 OCR 全文当作权威公式源。
 
 ## 演化规则
 
